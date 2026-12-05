@@ -2,6 +2,14 @@
 
 Nothing Phone (3) で使う Tasker のプロジェクトとタスクを Git で管理します。
 
+## サンプル「Essential Space 画像照合」
+
+[InspectCapture.tsk.xml](essential-space/InspectCapture.tsk.xml) を端末に保存し、Tasker の「タスク」タブを選択して再度タップし、「インポート」から XML を選びます。「Essential Space 画像照合」を開き、▶ で実行します。
+
+端末の `Pictures/EssentialSpace` 直下を読み、`Screenshot_YYYYMMDD-HHMMSS.png` のファイル名に含まれる日時で最新の画像を選びます。結果には画像名と、同じ場所に拡張子だけを `.md` に変えた名前の候補があるかを表示します。最初のアクションで読み取りエラーが出た場合は、ギャラリーで画像の保存先を確認し、Tasker のファイルアクセス設定を確認してください。
+
+「候補なし」は、この場所と命名規則での検索結果です。Essential Space 内のメモの有無や Markdown に書き出せるかは、対象の記録を実際に共有して確かめます。候補があった場合も、内容の一致は別途確認が必要です。
+
 ## Essential Space の仕分け（実装予定）
 
 Essential Space から共有した記録を受け取り、メモや OCR 用のレシートを仕分けます。
