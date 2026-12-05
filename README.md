@@ -1,20 +1,31 @@
 # tasker-flows
 
-Nothing Phone (3) で使う Tasker のプロジェクトとタスクを Git で管理します。
+Android で使う Tasker のプロジェクトとタスクを Git で管理します。
+
+## 端末ごとの設定
+
+Tasker の「変数」タブで次のグローバル変数を設定します。このリポジトリの単体タスクを再インポートすると、次回の実行時にその端末の値を読みます。
+
+| 変数 | 用途 | 未設定時 |
+| --- | --- | --- |
+| `%InspectCaptureDir` | 画像照合で調べるフォルダ。内部ストレージを基準にしたパスを指定 | 標準の `Pictures/EssentialSpace` を使用 |
+| `%InspectCaptureUrl` | 更新元のタスク XML の HTTPS Raw URL | 初回の実行で入力を求め、対象の XML を確認後に端末に保存 |
+
+Git には単体タスクの XML を保存します。端末全体の Tasker バックアップには個別の設定が含まれる可能性があるので、個人用の保存先で管理してください。
 
 ## サンプル「Essential Space 画像照合」
 
 [InspectCapture.tsk.xml](essential-space/InspectCapture.tsk.xml) を端末に保存し、Tasker の「タスク」タブを選択して再度タップし、「インポート」から XML を選びます。「Essential Space 画像照合」を開き、▶ で実行します。
 
-端末の `Pictures/EssentialSpace` 直下を読み、`Screenshot_YYYYMMDD-HHMMSS.png` のファイル名に含まれる日時で最新の画像を選びます。結果には画像名と、同じ場所に拡張子だけを `.md` に変えた名前の候補があるかを表示します。最初のアクションで読み取りエラーが出た場合は、ギャラリーで画像の保存先を確認し、Tasker のファイルアクセス設定を確認してください。
+設定したフォルダの直下を読み、`Screenshot_YYYYMMDD-HHMMSS.png` のファイル名に含まれる日時で最新の画像を選びます。結果には画像名と、同じ場所に拡張子だけを `.md` に変えた名前の候補があるかを表示します。ファイル一覧の取得でエラーが出た場合は、ギャラリーで画像の保存先を確認し、Tasker のファイルアクセス設定を確認してください。
 
 「候補なし」は、この場所と命名規則での検索結果です。Essential Space 内のメモの有無や Markdown に書き出せるかは、対象の記録を実際に共有して確かめます。候補があった場合も、内容の一致は別途確認が必要です。
 
 ### Git のリモートから画像照合タスクを更新する
 
 1. [UpdateInspectCapture.tsk.xml](essential-space/UpdateInspectCapture.tsk.xml) を端末に保存し、Tasker の「タスク」タブを長押ししてインポートします。
-2. Tasker の「変数」タブでグローバル変数 `%InspectCaptureUrl` に、自分のリポジトリの `essential-space/InspectCapture.tsk.xml` の Raw URL を設定します。GitHub の例は `https://raw.githubusercontent.com/OWNER/tasker-flows/main/essential-space/InspectCapture.tsk.xml` です。特定の版に固定する場合は `main` をコミット SHA に替えます。端末からログインなしで XML 本文を直接取得できる HTTPS URL を使います。
-3. 「Essential Space 画像照合を更新」を実行します。HTTP 200 の応答から対象名の単体タスクを確認し、「Import Data」で取り込みます。すでに同名のタスクがあれば、その定義を更新します。
+2. 初回は更新タスクを開き、▶ を押して、自分のリポジトリの `essential-space/InspectCapture.tsk.xml` の Raw URL を入力します。GitHub の例は `https://raw.githubusercontent.com/OWNER/tasker-flows/main/essential-space/InspectCapture.tsk.xml` です。特定の版に固定する場合は `main` をコミット SHA に替えます。端末からログインなしで XML 本文を直接取得できる HTTPS URL を使います。
+3. 対象名の単体タスクが HTTP 200 で返ると、取得先を端末に保存して「Import Data」で取り込みます。次回からは「Essential Space 画像照合を更新」を実行すると、保存済みの URL を使って同名タスクを更新します。取得先を変更する場合は、Tasker の「変数」タブで `%InspectCaptureUrl` を編集します。
 4. タスク一覧の「Essential Space 画像照合」を開いて実行し、結果を確認します。
 
 取得先を信頼できる自分のリポジトリに設定してください。タスク名の確認は取り違えを防ぐためのもので、処理内容は取得した XML に従います。通信エラーは Tasker の実行画面で確認できます。
