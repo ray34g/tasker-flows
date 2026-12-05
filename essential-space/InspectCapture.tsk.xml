@@ -17,6 +17,7 @@ setLocal("capture_dir", directory || "Pictures/EssentialSpace");
     </Action>
     <Action sr="act1" ve="7">
       <code>412</code>
+      <se>false</se>
       <label>Essential Space のファイル一覧を取得</label>
       <Str sr="arg0" ve="3">%capture_dir</Str>
       <Str sr="arg1" ve="3"></Str>
@@ -36,20 +37,61 @@ var captures = names.filter(function (name) {
     return /^Screenshot_\d{8}-\d{6}\.png$/i.test(name);
 }).sort();
 
-if (captures.length === 0) {
-    flashLong("対象のスクリーンショットは見つかりませんでした");
+var summary;
+var detail;
+if (local("err")) {
+    summary = "フォルダを読み取れません";
+    detail = "保存先と Tasker のファイルアクセス権限を確認してください。";
+} else if (captures.length === 0) {
+    summary = "対象の画像がありません";
+    detail = "Screenshot_YYYYMMDD-HHMMSS.png に一致する画像は 0 件です。";
 } else {
     var latest = captures[captures.length - 1];
     var expected = latest.replace(/\.png$/i, ".md").toLowerCase();
     var found = names.some(function (name) {
         return name.toLowerCase() === expected;
     });
-    flashLong(latest + "\n同じフォルダの同名 .md 候補：" + (found ? "あり" : "なし"));
+    summary = found ? "同名の Markdown 候補あり" : "同名の Markdown 候補なし";
+    detail = "最新の画像（対象 " + captures.length + " 件）\n" + latest +
+        "\n\n照合した名前\n" + latest.replace(/\.png$/i, ".md");
 }
+setLocal("result_title", summary);
+setLocal("result_text", detail + "\n\n検索フォルダ\n" + local("capture_dir"));
+var previous = global("InspectCaptureHistory") || "";
+var line = new Date().toLocaleString("ja-JP") + "  " + summary;
+var recent = [line].concat(previous ? previous.split("\n") : []).slice(0, 20);
+setGlobal("InspectCaptureHistory", recent.join("\n"));
 ]]></Str>
       <Str sr="arg1" ve="3"></Str>
       <Int sr="arg2" val="1"/>
       <Int sr="arg3" val="45"/>
+    </Action>
+    <Action sr="act3" ve="7">
+      <code>377</code>
+      <Bundle sr="arg0"><Vals sr="val"/></Bundle>
+      <Str sr="arg1" ve="3">%result_title</Str>
+      <Str sr="arg2" ve="3">%result_text</Str>
+      <Str sr="arg3" ve="3">閉じる</Str>
+      <Str sr="arg4" ve="3">履歴</Str>
+      <Str sr="arg5" ve="3"/>
+      <Int sr="arg6" val="120"/>
+      <Int sr="arg7" val="0"/>
+      <Str sr="arg8" ve="3"/>
+      <Str sr="arg9" ve="3"/>
+    </Action>
+    <Action sr="act4" ve="7">
+      <code>377</code>
+      <ConditionList sr="if"><Condition sr="c0" ve="3"><lhs>%td_button</lhs><op>0</op><rhs>履歴</rhs></Condition></ConditionList>
+      <Bundle sr="arg0"><Vals sr="val"/></Bundle>
+      <Str sr="arg1" ve="3">照合履歴（直近20件）</Str>
+      <Str sr="arg2" ve="3">%InspectCaptureHistory</Str>
+      <Str sr="arg3" ve="3">閉じる</Str>
+      <Str sr="arg4" ve="3"></Str>
+      <Str sr="arg5" ve="3"/>
+      <Int sr="arg6" val="120"/>
+      <Int sr="arg7" val="0"/>
+      <Str sr="arg8" ve="3"/>
+      <Str sr="arg9" ve="3"/>
     </Action>
   </Task>
 </TaskerData>

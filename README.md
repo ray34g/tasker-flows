@@ -21,6 +21,10 @@ Git には単体タスクの XML を保存します。端末全体の Tasker バ
 
 「候補なし」は、この場所と命名規則での検索結果です。Essential Space 内のメモの有無や Markdown に書き出せるかは、対象の記録を実際に共有して確かめます。候補があった場合も、内容の一致は別途確認が必要です。
 
+結果画面の「履歴」で、日時と照合結果を新しい順に20件まで確認できます。履歴は端末の `%InspectCaptureHistory` に保存され、Tasker の「変数」からも読めます。結果と履歴の画面は「閉じる」で終了し、操作がない場合は120秒で閉じます。
+
+更新タスクの実行過程を追うには、Tasker の「Run Log（実行ログ）」で記録をオンにしてから更新を実行します。HTTP 取得やインポートが失敗した場合は、該当アクションの行を確認してください。[Tasker の実行ログの見方](https://tasker.joaoapps.com/userguide/en/activity_runlog.html)
+
 ### Git のリモートから画像照合タスクを更新する
 
 1. [UpdateInspectCapture.tsk.xml](essential-space/UpdateInspectCapture.tsk.xml) を端末に保存し、Tasker の「タスク」タブを長押ししてインポートします。
