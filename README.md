@@ -1,8 +1,10 @@
-# Essential Space の Tasker フロー
+# tasker-flows
 
-Nothing Phone (3) の Essential Space から共有した記録を受け取り、メモや OCR 用のレシートを仕分けるための Tasker 定義を管理します。
+Nothing Phone (3) で使う Tasker のプロジェクトとタスクを Git で管理します。
 
-## 実装予定
+## Essential Space の仕分け（実装予定）
+
+Essential Space から共有した記録を受け取り、メモや OCR 用のレシートを仕分けます。
 
 - `EssentialSpace.prj.xml` に、Android の共有を受け取るプロファイルと更新タスクをまとめます。
 - `ClassifyCapture.tsk.xml` に仕分け処理をまとめ、端末の更新タスクから個別に取り込みます。
